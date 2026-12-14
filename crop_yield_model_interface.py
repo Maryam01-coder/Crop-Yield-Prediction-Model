@@ -105,7 +105,7 @@ def show_overview(df):
     #kpis
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.metric("Total Records", len(df))
+        st.metric("Total Records", f"{len(df):,.0f}")
 
     with col2:
         most_common_item = df["item"].value_counts().idxmax() 
@@ -160,7 +160,7 @@ def show_dashboard(df):
     # METRICS
     col1, col2, col3, col4 = st.columns(4)
     with col1:
-        st.metric("Total Records", len(filtered_df))
+        st.metric("Total Records", f"{len(filtered_df):,.0f}")
 
     with col2:
         total_item = filtered_df["item"].unique().count() if len(filtered_df) > 0 else 0
